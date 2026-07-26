@@ -1,0 +1,33 @@
+// ------------------------------------------------------------
+// Great Adventures of Anna
+// startup.asm
+// ------------------------------------------------------------
+
+#importonce
+
+Engine_Init:
+
+    sei
+
+    // RAM visible
+    lda #$35
+    sta $01
+
+    // Colours
+
+    lda #LIGHT_BLUE
+    sta BORDER_COLOR
+
+    lda #LIGHT_BLUE
+    sta BACKGROUND_COLOR
+
+    // Disable all sprites
+
+    lda #$00
+    sta SPRITE_ENABLE
+
+    jsr IRQ_Init
+
+    cli
+
+    rts
